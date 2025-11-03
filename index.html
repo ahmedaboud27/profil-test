@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ahmed A'b — Front-End Developer</title>
+
+    <!-- Preconnects for faster Google Fonts loading -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Arabic-friendly, modern fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Tajawal:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /*
+        Base styles and theme
+        - Soft light background, muted foreground
+        - Arabic-friendly fonts: Tajawal & Cairo
+      */
+      :root {
+        --bg: #f7f7fb;
+        --fg: #1f2330;
+        --muted: #5f6577;
+        --accent: #8b5cf6; /* soft purple */
+        --accent-600: #7c3aed;
+        --ring: rgba(139, 92, 246, 0.35);
+        --card: #ffffff;
+        --shadow: 0 10px 30px rgba(17, 24, 39, 0.08);
+      }
+
+      /* Respect user preference for dark mode with subtle adjustments */
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0f1222;
+          --fg: #eef0f6;
+          --muted: #a9afc3;
+          --card: #151836;
+          --shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html, body {
+        height: 100%;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Tajawal", "Cairo", system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+        background: radial-gradient(1200px 800px at 80% -10%, rgba(139, 92, 246, 0.12), transparent 50%),
+                    radial-gradient(1000px 700px at -10% 90%, rgba(139, 92, 246, 0.10), transparent 50%),
+                    var(--bg);
+        color: var(--fg);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      /*
+        Layout: center content vertically & horizontally
+      */
+      .page {
+        min-height: 100dvh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+      }
+
+      /*
+        Card container to gently elevate the content
+      */
+      .card {
+        width: min(780px, 92vw);
+        background: var(--card);
+        border-radius: 20px;
+        box-shadow: var(--shadow);
+        padding: clamp(28px, 4vw, 48px);
+        text-align: center;
+      }
+
+      /* Main header: Name */
+      h1 {
+        margin: 0 0 12px;
+        font-weight: 700;
+        font-size: clamp(32px, 6vw, 56px);
+        letter-spacing: 0.2px;
+      }
+
+      /* Subheader: Role and tagline */
+      p.subtitle {
+        margin: 0 auto clamp(20px, 4vw, 40px);
+        color: var(--muted);
+        font-size: clamp(16px, 2.2vw, 20px);
+        line-height: 1.6;
+        max-width: 54ch;
+      }
+
+      /*
+        Primary button (Arabic label)
+      */
+      .actions {
+        display: flex;
+        justify-content: center;
+      }
+
+      .button {
+        appearance: none;
+        border: 0;
+        outline: 0;
+        cursor: pointer;
+        background: var(--accent);
+        color: #fff;
+        font-weight: 600;
+        font-size: clamp(15px, 1.8vw, 17px);
+        padding: 14px 22px;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(139, 92, 246, 0.35);
+        transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+      }
+
+      .button:hover {
+        transform: translateY(-1px);
+        background: var(--accent-600);
+        box-shadow: 0 12px 26px rgba(139, 92, 246, 0.45);
+      }
+
+      .button:active {
+        transform: translateY(0);
+        box-shadow: 0 6px 16px rgba(139, 92, 246, 0.35);
+      }
+
+      .button:focus-visible {
+        outline: 3px solid var(--ring);
+        outline-offset: 3px;
+      }
+
+      /*
+        Motion safety
+      */
+      @media (prefers-reduced-motion: reduce) {
+        .button {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!--
+      Single-section personal landing for Front-End Developer
+    -->
+    <main class="page" id="home" role="main">
+      <section class="card" aria-label="Intro">
+        <!-- Main header with the name -->
+        <h1>Ahmed A'b</h1>
+
+        <!-- Subheader / tagline -->
+        <p class="subtitle">
+          Front-End Developer passionate about building modern, responsive, and user-friendly web interfaces
+        </p>
+
+        <!-- Primary call-to-action: Arabic label -->
+        <div class="actions">
+          <button class="button" id="projectsBtn" type="button" aria-label="عرض مشاريعي (View my projects)">
+            عرض مشاريعي
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      // Minimal interaction: placeholder action for the Arabic button
+      // In the future, this can scroll to or navigate to the projects section
+      const projectsBtn = document.getElementById("projectsBtn");
+      projectsBtn.addEventListener("click", () => {
+        // Smoothly scroll to an element with id="projects" when it exists; otherwise show a gentle hint
+        const target = document.getElementById("projects");
+        if (target) {
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        } else {
+          // Non-intrusive hint for now
+          projectsBtn.setAttribute("aria-live", "polite");
+          projectsBtn.textContent = "قريبًا — عرض مشاريعي"; // "Coming soon — View my projects"
+          setTimeout(() => {
+            projectsBtn.textContent = "عرض مشاريعي";
+            projectsBtn.removeAttribute("aria-live");
+          }, 1500);
+        }
+      });
+    </script>
+  </body>
+  </html>
+
+
